@@ -69,6 +69,11 @@
     return form;
   }
 
+  function closePageUrl(test) {
+    const base = String(window.location.href || "").split("#")[0].split("?")[0].replace(/[^/]*$/, "");
+    return `${base}inicis-close.html${test ? "?stg=1" : ""}`;
+  }
+
   /**
    * 결제창 열기. request: { purpose: "program"|"points", login_id, password, plan, pack, amount, pay_method, name, email, phone, goodname }
    * onResult({ ok, message, serial, expires_at, added, remaining, oid, test }) — PC 결제 결과. 모바일은 결과 화면으로 넘어갑니다.
@@ -87,7 +92,9 @@
       return data;
     }
     await loadScript(data.js);
-    buildForm("modumoduInicisForm", data.fields);
+    // inicis-close1: closeUrl 은 이 홈페이지와 같은 도메인이어야 해서 홈페이지의 inicis-close.html 로 바꿉니다 (서명에 안 들어가는 값).
+    const fields = { ...data.fields, closeUrl: closePageUrl(data.test) };
+    buildForm("modumoduInicisForm", fields);
     window.INIStdPay.pay("modumoduInicisForm");
     return data;
   };
