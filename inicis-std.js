@@ -87,6 +87,11 @@
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.detail || "결제를 준비하지 못했습니다.");
+    if (data.page) {
+      // inicis-page1: 이니시스는 결과 받는 주소와 결제를 부른 페이지가 같은 도메인이어야 해서, 회원 서버의 결제 페이지로 갑니다.
+      window.location.href = data.page;
+      return data;
+    }
     if (data.mode === "mobile") {
       buildForm("modumoduInicisMobile", data.fields, data.action).submit();
       return data;
