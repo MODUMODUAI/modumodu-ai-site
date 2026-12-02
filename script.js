@@ -206,6 +206,11 @@
       showToast("결제 수단을 다시 골라 주세요.");
       return;
     }
+    // inicis-std1: 회원 서버에 이니시스 직접 결제가 켜져 있으면 이니시스 결제창 (포트원 코드가 없을 때만)
+    if (!cfg.portoneImpCode && window.MODUMODU_INICIS?.ready) {
+      payWithInicis({ plan, planInfo, name, email, phone, payKey, loginId, password, method });
+      return;
+    }
     if (!ensurePortone()) {
       openInquiryMail({
         planInfo,
@@ -276,6 +281,47 @@
         showToast(reason);
       }
     );
+  }
+
+  // inicis-std1: 이니시스 직접 결제 (website/inicis-std.js). 결과는 회원 서버가 승인한 뒤에만 옵니다.
+  function payWithInicis({ plan, planInfo, name, email, phone, payKey, loginId, password, method }) {
+    const payButton = document.getElementById("paySubmit");
+    if (payButton) payButton.disabled = true;
+    setPayStatus(`${method.label} 결제창을 여는 중…`);
+    window.MODUMODU_INICIS.pay(
+      {
+        purpose: "program",
+        login_id: loginId,
+        password,
+        plan,
+        amount: planInfo.amount,
+        pay_method: payKey,
+        name,
+        email,
+        phone,
+        goodname: `모두모두AI ${planInfo.label}`,
+      },
+      (result) => {
+        if (payButton) payButton.disabled = false;
+        if (!result.ok) {
+          setPayStatus(result.message || "결제가 취소되었거나 실패했습니다.");
+          showToast(result.message || "결제가 취소되었거나 실패했습니다.");
+          return;
+        }
+        showIssuedKey("paySerialBox", "paySerial", String(result.serial || "").trim());
+        const mailed = result.serial ? (result.emailed ? " 새 시리얼키를 이메일로도 보냈습니다." : " 화면에 나온 키를 복사해 두세요.") : "";
+        setPayStatus(`${result.message || "결제가 완료되었습니다."}${mailed}${result.referral_months ? " 추천 혜택으로 나와 추천인 모두 한 달이 더해졌습니다." : ""}`);
+        showToast("결제가 완료되었습니다.");
+      }
+    )
+      .then(() => {
+        if (payButton) payButton.disabled = false;
+      })
+      .catch((error) => {
+        if (payButton) payButton.disabled = false;
+        setPayStatus(error?.message || "결제를 준비하지 못했습니다.");
+        showToast(error?.message || "결제를 준비하지 못했습니다.");
+      });
   }
 
   document.querySelectorAll("[data-plan]").forEach((node) => {
@@ -565,6 +611,20 @@
     const method = cfg.payMethods?.[pointsPay];
     const api = String(cfg.memberApi || "").replace(/\/+$/, "");
     if (!item || !method || !api) return;
+    // inicis-std1: 이니시스 직접 결제 (AI 포인트 MID, 카드·카카오페이만)
+    if (!cfg.portoneImpCode && window.MODUMODU_INICIS?.ready) {
+      if (status) status.textContent = `${method.label} 결제창을 여는 중…`;
+      window.MODUMODU_INICIS.pay(
+        { purpose: "points", login_id: loginId, password, pack, pay_method: pointsPay, name: loginId },
+        (result) => {
+          if (status) status.textContent = result.message || (result.ok ? "결제가 완료되었습니다." : "결제가 취소되었거나 실패했습니다.");
+          if (result.ok) showToast(result.test ? "테스트 결제가 완료되었습니다." : "AI 포인트를 충전했습니다.");
+        }
+      ).catch((error) => {
+        if (status) status.textContent = error?.message || "결제를 준비하지 못했습니다.";
+      });
+      return;
+    }
     if (!ensurePortone()) {
       if (status) status.textContent = "결제 연결 준비 중입니다. 문의해 주시면 포인트를 넣어 드립니다.";
       return;
