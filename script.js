@@ -300,6 +300,8 @@
         email,
         phone,
         goodname: `모두모두AI ${planInfo.label}`,
+        signup: true, // pay-signup1: 가입 안 한 이메일이면 결제와 함께 회원가입
+        referrer: new URLSearchParams(window.location.search).get("ref") || "",
       },
       (result) => {
         if (payButton) payButton.disabled = false;
@@ -314,8 +316,9 @@
         showToast("결제가 완료되었습니다.");
       }
     )
-      .then(() => {
+      .then((prepared) => {
         if (payButton) payButton.disabled = false;
+        if (prepared?.signed_up) setPayStatus("회원가입이 됐습니다. 결제창에서 결제를 마쳐 주세요. (가입 이메일과 방금 정한 비밀번호로 로그인합니다)");
       })
       .catch((error) => {
         if (payButton) payButton.disabled = false;
@@ -360,7 +363,8 @@
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
     const phone = String(data.get("phone") || "").trim();
-    const loginId = String(data.get("login_id") || "").trim();
+    // pay-signup1: 이니시스 결제가 켜져 있으면 처음 오는 사람은 아래 '이메일'로 결제와 함께 가입됩니다.
+    const loginId = String(data.get("login_id") || "").trim() || (window.MODUMODU_INICIS?.ready ? email : "");
     const password = String(data.get("password") || "");
     const message = String(data.get("message") || "").trim();
     const payLabel = cfg.payMethods?.[selectedPay]?.label || selectedPay;
