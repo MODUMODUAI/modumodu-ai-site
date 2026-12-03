@@ -1539,3 +1539,19 @@ main { flex: 1 0 auto; }
   font-size: 0.76rem;
   pointer-events: none;
 }
+
+/* social-signup1: 구글·카카오·네이버로 가입 이메일 한 번에 넣기 */
+.social-join { display: grid; gap: 8px; margin: 4px 0 6px; }
+.social-join[hidden] { display: none; }
+.social-join-title { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.78); }
+.social-join-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-btn {
+  flex: 1 1 140px; min-height: 42px; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700;
+  cursor: pointer; border: 1px solid transparent; line-height: 1.2;
+}
+.social-btn:hover { filter: brightness(0.96); }
+.social-btn-google { background: #fff; color: #1f1f1f; border-color: #c7cdd4; }
+.social-btn-kakao { background: #fee500; color: #191919; }
+.social-btn-naver { background: #03c75a; color: #fff; }
+.social-join-note { margin: 0; font-size: 13px; color: #7ee2a8; }
+.social-join-note.is-error { color: #ffb4ab; }
