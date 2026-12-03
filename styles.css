@@ -1555,3 +1555,11 @@ main { flex: 1 0 auto; }
 .social-btn-naver { background: #03c75a; color: #fff; }
 .social-join-note { margin: 0; font-size: 13px; color: #7ee2a8; }
 .social-join-note.is-error { color: #ffb4ab; }
+
+/* refund1: 결제 취소 요청 */
+.refund-quote { margin: 12px 0; padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); line-height: 1.6; }
+.buy-panel .refund-quote p { margin: 4px 0; color: #fff; }
+.refund-amount { font-size: 1.15em; color: #8fd3ff; }
+#refundForm > .btn { margin-top: 8px; }
+#refundForm [hidden] { display: none !important; }
+.pay-status.error { color: #ffb4a8; }
