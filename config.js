@@ -64,4 +64,12 @@ window.MODUMODU_SITE = {
     card: { label: "카드·간편결제", method: "card" },
     trans: { label: "계좌이체", method: "trans" },
   },
+  /**
+   * AI 포인트 충전 결제 수단 (KG이니시스 환금성 입점조건): 카드와 카카오페이만.
+   * 계좌이체·가상계좌·KPAY·해외카드·정기결제는 쓰지 않습니다. 서버 app/payments.py POINT_PAY_METHODS 와 맞춥니다.
+   */
+  pointsPayMethods: {
+    card: { label: "신용·체크카드", method: "card" },
+    kakaopay: { label: "카카오페이", method: "kakaopay" },
+  },
 };

@@ -646,7 +646,7 @@
     const password = String(data.get("password") || "");
     const pack = String(data.get("pack") || "");
     const item = (cfg.aiPoints || {})[pack];
-    const method = cfg.payMethods?.[pointsPay];
+    const method = (cfg.pointsPayMethods || {})[pointsPay];
     const api = String(cfg.memberApi || "").replace(/\/+$/, "");
     if (!item || !method || !api) return;
     // inicis-std1: 이니시스 직접 결제 (AI 포인트 MID, 카드·카카오페이만)
