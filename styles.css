@@ -1090,6 +1090,9 @@ main { flex: 1 0 auto; }
 /* points-table */
 .points-table { margin: 6px 0 14px; padding-left: 18px; line-height: 1.8; }
 
+/* points-notice1: KG이니시스 환금성 입점조건 — 충전 화면 고지 */
+.points-notice { margin: 4px 0; padding: 10px 12px 10px 28px; border-radius: 10px; border: 1px solid #f0c36d; background: #fff8e6; color: #5a3d00; line-height: 1.7; font-size: 14px; }
+
 /* 모두모두 챗봇 (귀여운 캐릭터) — ▲▼ 위에 두어 손이 닿기 쉽게 */
 .mchat { position: fixed; right: 16px; bottom: 118px; z-index: 9999; font-size: 14px; }
 .mchat-open {
@@ -1409,6 +1412,11 @@ main { flex: 1 0 auto; }
 .mchat.is-dragging { opacity: .96; }
 .mchat.is-dragging .mchat-open .mchat-face { animation: none; }
 
+/* refund-agree1: 결제하기 앞 해지·환불 규정 동의 (필수) */
+.buy-panel label.refund-agree { margin-top: 6px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; }
+.buy-panel label.refund-agree.need-agree { border-color: #ff6b5e; background: rgba(255, 90, 80, 0.16); }
+.buy-panel label.refund-agree a, #payRefundNotice a { color: inherit; text-decoration: underline; }
+
 /* core-features1: 핵심 기능 8가지 + 히어로 칩 */
 .hero-chips {
   display: flex;
@@ -1539,6 +1547,22 @@ main { flex: 1 0 auto; }
   font-size: 0.76rem;
   pointer-events: none;
 }
+
+/* referral1: 가입 칸 추천인 안내 */
+.join-referral-note { margin: -4px 0 12px; font-size: 0.88rem; color: rgba(255, 255, 255, 0.78); }
+.join-referral-note b { color: #fff; }
+.join-referral-link { display: grid; gap: 6px; margin: 10px 0; }
+.join-referral-link[hidden] { display: none; } /* 가입을 마친 뒤에만 보임 */
+.join-referral-link .btn-line { color: #fff; }
+.join-referral-link .btn-line:hover { color: var(--brand); }
+.join-referral-link span { font-size: 0.88rem; color: rgba(255, 255, 255, 0.78); }
+
+/* referral-strip1: 맨 위 '친구 추천하면 한 달 무료' 안내 띠 */
+.referral-strip { display: block; padding: 8px 16px; background: #ffd84d; color: #10233a; font-size: 0.92rem; line-height: 1.4; text-align: center; text-decoration: none; }
+.referral-strip b { font-weight: 800; }
+.referral-strip span { margin-left: 6px; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.referral-strip:hover { background: #ffcd1a; }
+@media (max-width: 640px) { .referral-strip { font-size: 0.84rem; padding: 7px 12px; } }
 
 /* social-signup1: 구글·카카오·네이버로 가입 이메일 한 번에 넣기 */
 .social-join { display: grid; gap: 8px; margin: 4px 0 6px; }
