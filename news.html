@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>업데이트 소식 · 모두모두AI</title>
+  <meta name="description" content="모두모두AI에 새로 생긴 기능과 고친 점을 날짜별로 알려 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="모두모두AI 업데이트 소식" />
+  <meta property="og:description" content="모두모두AI에 새로 생긴 기능과 고친 점을 날짜별로 알려 드립니다." />
+  <meta property="og:url" content="https://modumoduai.github.io/modumodu-ai-site/news.html" />
+  <meta property="og:image" content="https://modumoduai.github.io/modumodu-ai-site/shots/01-products.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://modumoduai.github.io/modumodu-ai-site/news.html" />
+  <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./styles.css?v=39" />
+  <script>
+    history.scrollRestoration = "manual";
+    window.__modumoduOpenAtTop = true;
+    if (location.hash) {
+      window.__modumoduSavedHash = location.hash;
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  </script>
+  <style>
+    .news-list { max-width: 780px; word-break: keep-all; overflow-wrap: anywhere; }
+    .news-month { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .news-month > summary { padding: 16px 22px; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+    .news-day { padding: 18px 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 104px 1fr; gap: 8px 20px; }
+    .news-day h3 { margin: 0; font-size: 1.02rem; color: var(--brand); }
+    .news-day time span { display: block; margin-top: 2px; font-size: 0.84rem; font-weight: 500; color: var(--muted); }
+    .news-day ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .news-day li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start; }
+    .news-day p { margin: 2px 0 0; color: var(--muted); }
+    .news-kind { padding: 3px 0; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-align: center; }
+    .news-kind.is-new { background: #dbeafe; color: #0b4a8f; }
+    .news-kind.is-easy { background: #dcf5e7; color: #0b5e3a; }
+    .news-kind.is-fast { background: #fdeccf; color: #7a3d06; }
+    .news-kind.is-fix { background: #e6eaf0; color: #35465a; }
+    .news-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+    .news-cta p { margin: 0; }
+    @media (max-width: 640px) {
+      .news-day { grid-template-columns: 1fr; padding: 16px; }
+      .news-day time span { display: inline; margin-left: 6px; }
+      .news-day li { grid-template-columns: 1fr; gap: 5px; }
+      .news-kind { justify-self: start; padding: 2px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./index.html#top" aria-label="모두모두AI 홈">
+      <img src="./favicon.svg?v=3" alt="" width="34" height="34" />
+      <span><span class="logo-a">모두</span><span class="logo-b">모두</span><span class="logo-ai">AI</span></span>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="메뉴">
+        <a href="./index.html#core">핵심 기능</a>
+        <a href="./index.html#compare">비교</a>
+        <a href="./index.html#plans">요금</a>
+        <a href="./index.html#how">이용 방법</a>
+        <a href="./index.html#points">AI 포인트</a>
+        <a href="./index.html#faq">FAQ</a>
+        <a href="./news.html">업데이트 소식</a>
+        <a href="./policy.html">환불·이용 안내</a>
+        <a href="./index.html#join">회원가입</a>
+      </nav>
+      <a class="btn btn-primary" href="./index.html#buy">구매·결제</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section" id="news">
+      <h2>업데이트 소식</h2>
+      <p class="sub">새로 생긴 기능과 고친 점을 날짜별로 알려 드립니다.</p>
+      <div class="news-list">
+      <!-- news:start -->
+      <details class="news-month" open>
+        <summary>2026년 12월</summary>
+        <article class="news-day">
+          <h3><time datetime="2026-12-19">12월 19일<span>토요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>AI 상품명에 바라는 점을 적을 수 있어요</strong><p>'접이식은 꼭 넣어 줘'처럼 적으면 그 요청을 반영해 상품명을 만들어요. 상세페이지에 없는 말은 넣지 않아요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>작업이 끝나도 보던 화면 그대로</strong><p>상품등록이나 AI 가공이 끝난 뒤에도 작업하던 화면으로 돌아와요.</p></div></li>
+            <li><span class="news-kind is-fix">고침</span><div><strong>주문 엑셀이 고른 폴더에 바로 저장돼요</strong><p>한 번 정한 폴더에 바로 저장되지 않던 것을 고쳤어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-18">12월 18일<span>금요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>상품명 찾아 바꾸기</strong><p>여러 상품의 이름에서 같은 낱말을 한 번에 지우거나 다른 말로 바꿔요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>품절 확인과 정보 업데이트를 공급처별로</strong><p>자동품절관리에서 원하는 공급처만 골라 지금 바로 확인할 수 있어요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>작업이 끝나면 화면 가운데에 알려 줘요</strong><p>오래 걸리는 작업도 끝난 것을 놓치지 않아요.</p></div></li>
+            <li><span class="news-kind is-fast">더 빠르게</span><div><strong>상품 1,000개도 멈춤 없이</strong><p>상품이 많을 때 마진율 정렬과 전체선택이 멈추던 것을 고쳤어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-17">12월 17일<span>목요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>상세페이지를 읽어 상품명 만들기</strong><p>상세페이지의 상품명과 기능·소재·크기를 읽어 상품명을 만들어요. 단어 수도 9~15개 중에 골라요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>취소·반품·교환 안내 문자</strong><p>주문관리에서 고객에게 안내 문자를 보낼 수 있어요. 문자 발송 서비스 연결이 필요해요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>찾은 낱말이 노란색으로 보여요</strong><p>상품검색을 하면 표에서 찾은 낱말을 바로 알아볼 수 있어요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>대표이미지를 한 번에 바꿔요</strong><p>여러 상품을 골라 몇 번째 사진을 대표로 쓸지 한꺼번에 정해요.</p></div></li>
+            <li><span class="news-kind is-fast">더 빠르게</span><div><strong>업데이트가 가벼워졌어요</strong><p>전체가 아니라 바뀐 파일만 받아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-16">12월 16일<span>수요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-fast">더 빠르게</span><div><strong>AI 태그가 빨라졌어요</strong><p>상품 1개에 약 24초 걸리던 것이 약 4초로 줄었어요. 자체 시험 기준이에요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>배송템플릿과 가격세트 중에 골라 등록</strong><p>공급가 그대로 올릴지, 마진을 정해 판매가를 만들지 먼저 고르고 시작해요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-15">12월 15일<span>화요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>아직 안 한 상품만 바로 AI 가공</strong><p>AI 단추 옆에 남은 상품 수가 보이고, 안 한 상품만 한 번에 시작할 수 있어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-10">12월 10일<span>목요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-fast">더 빠르게</span><div><strong>여러 공급처 상품을 동시에 담아요</strong><p>한 공급처가 끝날 때까지 기다리지 않고 다른 공급처 상품도 함께 담아요.</p></div></li>
+            <li><span class="news-kind is-fix">고침</span><div><strong>다시 담아도 가공한 내용이 그대로</strong><p>이미 담은 상품을 또 담아도 고친 상품명·태그·이미지가 지워지지 않아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-09">12월 9일<span>수요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>AI 카테고리</strong><p>상품명으로 네이버쇼핑을 찾아 맞는 카테고리를 넣어요. 확실하지 않으면 비워 두고 이유를 알려 줘요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>여러 쪽의 상품을 한 번에 골라요</strong><p>쪽을 넘겨 가며 고른 상품을 모아 AI 가공과 등록을 한 번에 해요.</p></div></li>
+            <li><span class="news-kind is-fast">더 빠르게</span><div><strong>상품명 저장이 바로 끝나요</strong><p>상품이 많아도 한 개씩 고칠 때 기다리지 않아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-08">12월 8일<span>화요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>모델명 자동으로 채우기</strong><p>원래 상품명이나 상세페이지에서 모델명을 찾아 채워요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>짧은 영상과 글 만들기</strong><p>상품 상세페이지로 클립·릴스·쇼츠·틱톡용 세로 영상과 글을 만들어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-04">12월 4일<span>금요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>마진율에서 배송비를 뺄지 골라요</strong><p>배송비를 내가 내는지, 고객이 내는지에 맞춰 마진율과 마진액이 바뀌어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-02">12월 2일<span>수요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>보낸 상품과 안 보낸 상품 따로 보기</strong><p>마켓별로 아직 안 보낸 상품만 골라 볼 수 있어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-12-01">12월 1일<span>화요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>매출 비교가 막대로 한눈에</strong><p>오늘·이번 주·이번 달을 지난 기간, 지난해와 나란히 비교해요.</p></div></li>
+          </ul>
+        </article>
+      </details>
+      <details class="news-month">
+        <summary>2026년 11월</summary>
+        <article class="news-day">
+          <h3><time datetime="2026-11-30">11월 30일<span>월요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>정상·반품·취소 주문을 나눠 봐요</strong><p>통합주문에서 필요한 주문만 골라 보고 엑셀로 뽑아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-29">11월 29일<span>일요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>이번 주 소식</strong><p>지난주에 담은 상품·보낸 상품·주문 수를 그 전주와 비교해 프로그램에서 알려 줘요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-28">11월 28일<span>토요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>네이버 광고 관리</strong><p>광고비·클릭·주문을 보고, 캠페인을 켜고 끄고, 하루 예산이 거의 차면 알려 줘요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>광고비를 뺀 마진</strong><p>주문 통계에서 광고비까지 뺀 진짜 남는 돈을 볼 수 있어요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>상세 이미지로 목록 이미지 채우기</strong><p>사진이 모자란 상품은 상세페이지에서 좋은 사진을 잘라 5장까지 채워요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-27">11월 27일<span>금요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>발주 엑셀을 메일로 바로</strong><p>주문 엑셀을 만든 뒤 공급처 메일로 바로 보내고, 받는 주소도 기억해요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-26">11월 26일<span>목요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>챗봇 모모에게 일 시키기</strong><p>'신규주문 수집해 줘'처럼 말하면 모모가 해당 메뉴를 열고 대신 눌러요. 중요한 일은 먼저 물어봐요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>고객문의 AI 답변 초안</strong><p>상품 정보와 주문 상태를 보고 답변을 써 줘요. 읽고 고친 뒤 직접 보내요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>정한 시각에 송장 자동 처리</strong><p>공급처에서 송장을 가져와 스마트스토어로 보내요. 처음에는 꺼져 있어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-24">11월 24일<span>화요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>상품마다 고친 기록</strong><p>상품명과 카테고리를 언제 어떻게 바꿨는지 보고, 예전 값으로 되돌려요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>아직 못 받은 돈 보기</strong><p>팔렸지만 마켓이 아직 지급하지 않은 주문을 '미정산'에서 모아 봐요.</p></div></li>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>상품표에 마진액</strong><p>마진율 옆에 실제로 남는 금액이 원으로 나와요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-23">11월 23일<span>월요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>여러 마켓에 한번에 보내기</strong><p>원본상품을 고르고 마켓을 여러 개 체크하면 한 번에 보내요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-20">11월 20일<span>금요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>상품명을 두 번 눌러 바로 고치기</strong><p>창을 열지 않고 상품표 안에서 바로 고쳐요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>한번에 수정은 자동으로 저장</strong><p>다음 단계로 넘어가거나 창을 닫으면 고친 내용이 저장돼요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-19">11월 19일<span>목요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>전기제품 상세페이지에 전기료 안내</strong><p>상세에 적힌 소비전력으로 한 달 전기료를 계산하고 비교표를 넣어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-18">11월 18일<span>수요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>무료 체험이 15일로 늘었어요</strong><p>새로 가입하면 15일 동안 무료로 써 볼 수 있어요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-17">11월 17일<span>화요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>품절된 옵션만 골라 품절 처리</strong><p>상품 전체를 내리지 않고 품절된 옵션만 바꾸고, 다시 들어오면 되돌려요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>옵션 등록 화면이 스마트스토어와 같은 순서로</strong><p>쓰던 순서 그대로 옵션을 넣고 고쳐요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-16">11월 16일<span>월요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>이미지에 로고와 글씨 넣기</strong><p>상품 사진 위에 로고와 글씨를 끌어다 놓고, 쓴 로고는 보관함에 남겨요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>일하는 중에는 업데이트하지 않아요</strong><p>새 버전은 프로그램을 다시 켤 때 적용돼 하던 작업이 끊기지 않아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-14">11월 14일<span>토요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>같은 상품이 두 번 올라가지 않게</strong><p>이미 등록한 상품을 같은 마켓에 또 올리려고 하면 막고 이유를 알려 줘요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>내 스토어 상품을 골라서 가져오기</strong><p>검색어·카테고리·판매상태로 골라 필요한 상품만 가져와요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-13">11월 13일<span>금요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-fix">고침</span><div><strong>속성은 근거가 있을 때만</strong><p>AI가 상세페이지에서 확인한 속성만 넣고, 모르면 비워 둬요.</p></div></li>
+            <li><span class="news-kind is-easy">더 편하게</span><div><strong>노트북 화면에 맞춘 창 크기</strong><p>작은 화면에서도 창이 잘리지 않아요.</p></div></li>
+          </ul>
+        </article>
+        <article class="news-day">
+          <h3><time datetime="2026-11-12">11월 12일<span>목요일</span></time></h3>
+          <ul>
+            <li><span class="news-kind is-new">새 기능</span><div><strong>처음 쓰는 분을 위한 시작 안내</strong><p>마켓 연결부터 첫 상품 등록까지 5단계로 안내해요.</p></div></li>
+          </ul>
+        </article>
+      </details>
+      <!-- news:end -->
+      </div>
+      <div class="news-cta">
+        <a class="btn btn-primary" href="./index.html#join">15일 무료로 시작</a>
+        <p>쓰고 계신 분은 프로그램을 다시 켜면 새 버전으로 바뀝니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="biz-info">
+      <strong>상호 모두모두</strong>
+      <span>대표자 박태순</span>
+      <span>사업자등록번호 534-21-00736</span>
+      <span>통신판매업 신고번호 제2023-서울서초-0009호</span>
+      <span>주소 서울특별시 서초구 양재대로2길 11, 503동 301호(우면동, 호반써밋서초파크뷰)</span>
+      <span>유선전화 <a href="tel:070-7629-9306">070-7629-9306</a></span>
+      <span>휴대폰 <a href="tel:010-8132-6997">010-8132-6997</a></span>
+      <span>이메일 <a href="mailto:modumoduai@gmail.com">modumoduai@gmail.com</a></span>
+    </div>
+    <div class="biz-links">
+      <a href="./terms.html">이용약관</a>
+      <a href="./privacy.html">개인정보취급방침</a>
+      <a href="./policy.html">환불 정책</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
