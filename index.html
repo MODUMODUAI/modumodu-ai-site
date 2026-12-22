@@ -712,12 +712,13 @@
           <select name="pack" id="pointsPack"></select>
         </label>
         <div class="pay-methods" id="pointsPay">
-          <button type="button" data-points-pay="card" class="active">카드·간편결제</button>
-          <button type="button" data-points-pay="trans">계좌이체</button>
+          <button type="button" data-points-pay="card" class="active">신용·체크카드</button>
+          <button type="button" data-points-pay="kakaopay">카카오페이</button>
         </div>
         <ul class="points-notice" id="pointsNotice">
           <li><b>포인트 충전 취소는 결제한 수단으로만 가능합니다.</b> 포인트를 현금으로 돌려드리지 않습니다.</li>
           <li><b>포인트 사용기간은 충전일로부터 1년입니다.</b> 1년이 지나면 그 충전분의 남은 포인트는 소멸됩니다.</li>
+          <li>결제는 국내 카드와 카카오페이만 됩니다 (계좌이체·가상계좌·해외카드 불가).</li>
         </ul>
         <button class="btn btn-primary" type="submit" id="pointsSubmit">결제하고 충전</button>
         <p class="pay-status" id="pointsStatus"></p>
@@ -864,10 +865,10 @@
     <button type="button" id="jumpTop" title="맨 위로">▲</button>
     <button type="button" id="jumpBottom" title="맨 아래로">▼</button>
   </nav>
-  <script src="./config.js?v=15"></script>
+  <script src="./config.js?v=16"></script>
   <script src="./inicis-std.js?v=3"></script>
   <script src="./social-login.js?v=2"></script>
-  <script src="./script.js?v=21"></script>
+  <script src="./script.js?v=22"></script>
   <script src="./refund.js?v=1"></script>
   <script src="./chat.js?v=8"></script>
 </body>
