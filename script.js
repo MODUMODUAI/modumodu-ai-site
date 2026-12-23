@@ -703,6 +703,51 @@
     );
   });
 
+  // ----- AI 포인트 충전·차감 내역 -----
+  const historyForm = document.getElementById("pointsHistoryForm");
+  const pwon = (n) => Number(n || 0).toLocaleString("ko-KR");
+  const day = (text) => String(text || "").slice(0, 10).replace(/-/g, ".");
+  const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+  function renderPointsHistory(data) {
+    const box = document.getElementById("pointsHistory");
+    if (!box) return;
+    const charges = (data.charges || []).map((row) =>
+      `<tr><td>${day(row.at)}</td><td>${pwon(row.points)}P</td><td>${pwon(row.price)}원</td><td>${esc(row.method || "카드")}</td><td>${day(row.expires_at)}</td><td>${pwon(row.remaining)}P</td><td>${esc(row.status)}</td></tr>`
+    ).join("") || '<tr><td colspan="7">충전 내역이 없습니다.</td></tr>';
+    const uses = (data.uses || []).map((row) =>
+      `<tr><td>${day(row.date)}</td><td>-${pwon(row.points)}P</td><td>글자 AI ${pwon(row.text)}회 · 이미지 AI ${pwon(row.image)}회</td></tr>`
+    ).concat((data.expired || []).map((row) =>
+      `<tr><td>${day(row.at)}</td><td>-${pwon(row.points)}P</td><td>사용기간 1년 지나 소멸 (${day(row.charged_at)} 충전분)</td></tr>`
+    )).join("") || '<tr><td colspan="3">차감 내역이 없습니다.</td></tr>';
+    box.innerHTML =
+      `<p class="points-balance">남은 포인트 <b>${pwon(data.remaining)}P</b> <span>(받은 포인트 ${pwon(data.ai_points)} · 쓴 포인트 ${pwon(data.ai_used)})</span></p>` +
+      `<h3>충전 내역</h3><div class="table-wrap"><table class="points-log"><thead><tr><th>충전일</th><th>포인트</th><th>결제 금액</th><th>결제 수단</th><th>사용기한</th><th>남은 포인트</th><th>상태</th></tr></thead><tbody>${charges}</tbody></table></div>` +
+      `<h3>차감 내역</h3><div class="table-wrap"><table class="points-log"><thead><tr><th>날짜</th><th>차감</th><th>내용</th></tr></thead><tbody>${uses}</tbody></table></div>`;
+    box.hidden = false;
+  }
+  historyForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const status = document.getElementById("pointsHistoryStatus");
+    const data = new FormData(historyForm);
+    const api = String(cfg.memberApi || "").replace(/\/+$/, "");
+    if (!api) return;
+    if (status) status.textContent = "내역을 불러오는 중…";
+    fetch(`${api}/api/account/points-history`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login_id: String(data.get("login_id") || "").trim(), password: String(data.get("password") || "") }),
+    })
+      .then(async (res) => {
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(result.detail || "내역을 불러오지 못했습니다.");
+        if (status) status.textContent = "";
+        renderPointsHistory(result);
+      })
+      .catch((error) => {
+        if (status) status.textContent = error.message;
+      });
+  });
+
   joinForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(joinForm);
