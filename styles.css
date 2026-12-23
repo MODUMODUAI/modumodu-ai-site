@@ -1594,3 +1594,16 @@ main { flex: 1 0 auto; }
 #refundForm > .btn { margin-top: 8px; }
 #refundForm [hidden] { display: none !important; }
 .pay-status.error { color: #ffb4a8; }
+
+/* menu-points-history1: 위쪽 메뉴 '충전·차감 내역' — 누르면 제목이 고정 머리글에 가려지지 않게, 메뉴가 한 줄 더 늘지 않게 */
+#points-history { scroll-margin-top: 126px; }
+@media (min-width: 1101px) and (max-width: 1365px) {
+  .site-nav a { padding-left: 6px; padding-right: 6px; }
+}
+@media (max-width: 800px) {
+  #points-history { scroll-margin-top: 186px; }
+}
+@media (max-width: 640px) {
+  .site-nav a { padding-left: 5px; padding-right: 5px; }
+  #points-history { scroll-margin-top: 366px; }
+}
