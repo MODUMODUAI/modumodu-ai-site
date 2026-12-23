@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://modumoduai.github.io/modumodu-ai-site/" />
   <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=40" />
+  <link rel="stylesheet" href="./styles.css?v=41" />
   <script>
     history.scrollRestoration = "manual";
     window.__modumoduOpenAtTop = true;
@@ -723,6 +723,16 @@
         <button class="btn btn-primary" type="submit" id="pointsSubmit">결제하고 충전</button>
         <p class="pay-status" id="pointsStatus"></p>
       </form>
+
+      <h3 id="points-history">충전·차감 내역 보기</h3>
+      <p class="sub">충전한 날짜·금액·사용기한과, AI를 쓸 때 차감된 포인트를 날짜별로 봅니다. 프로그램 위쪽 'AI' 숫자를 눌러도 볼 수 있습니다.</p>
+      <form class="buy-panel join-panel" id="pointsHistoryForm">
+        <label>이메일 (아이디)<input name="login_id" type="email" autocomplete="username" required /></label>
+        <label>비밀번호<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="btn" type="submit">내역 보기</button>
+        <p class="pay-status" id="pointsHistoryStatus"></p>
+      </form>
+      <div class="points-history" id="pointsHistory" hidden></div>
     </section>
 
     <section class="section" id="buy">
@@ -868,7 +878,7 @@
   <script src="./config.js?v=16"></script>
   <script src="./inicis-std.js?v=3"></script>
   <script src="./social-login.js?v=2"></script>
-  <script src="./script.js?v=22"></script>
+  <script src="./script.js?v=23"></script>
   <script src="./refund.js?v=1"></script>
   <script src="./chat.js?v=8"></script>
 </body>

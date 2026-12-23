@@ -1092,6 +1092,13 @@ main { flex: 1 0 auto; }
 
 /* points-notice1: KG이니시스 환금성 입점조건 — 충전 화면 고지 */
 .points-notice { margin: 4px 0; padding: 10px 12px 10px 28px; border-radius: 10px; border: 1px solid #f0c36d; background: #fff8e6; color: #5a3d00; line-height: 1.7; font-size: 14px; }
+.points-history { margin-top: 12px; }
+.points-history h3 { margin: 16px 0 6px; font-size: 16px; }
+.points-balance { font-size: 15px; }
+.points-balance span { color: var(--muted); font-size: 13px; }
+.points-history .table-wrap { overflow-x: auto; }
+.points-log { width: 100%; border-collapse: collapse; font-size: 13px; }
+.points-log th, .points-log td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; white-space: nowrap; }
 
 /* 모두모두 챗봇 (귀여운 캐릭터) — ▲▼ 위에 두어 손이 닿기 쉽게 */
 .mchat { position: fixed; right: 16px; bottom: 118px; z-index: 9999; font-size: 14px; }
