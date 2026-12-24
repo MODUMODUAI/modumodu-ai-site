@@ -560,10 +560,11 @@
           <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
         </label>
         <label>비밀번호
-          <input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="8자 이상" />
+          <input name="password" type="password" autocomplete="new-password" required minlength="10" placeholder="10자 이상" />
         </label>
+        <p class="join-referral-note"><b>다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.</b> 특수문자는 넣어도 되고 안 넣어도 돼요. 아이디·전화번호나 1234 같은 흔한 비밀번호는 쓸 수 없어요.</p>
         <label>비밀번호 확인
-          <input name="password2" type="password" autocomplete="new-password" required minlength="8" placeholder="한 번 더 입력" />
+          <input name="password2" type="password" autocomplete="new-password" required minlength="10" placeholder="한 번 더 입력" />
         </label>
 
         <label>전화번호
@@ -607,8 +608,9 @@
         <p>임시 비밀번호로 들어간 뒤 새 비밀번호를 정해 주세요.</p>
         <label>이메일 (아이디)<input id="changeId" type="email" autocomplete="username" /></label>
         <label>지금 비밀번호 (임시 비밀번호)<input id="changeOld" type="password" autocomplete="current-password" /></label>
-        <label>새 비밀번호<input id="changeNew" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상" /></label>
-        <label>새 비밀번호 확인<input id="changeNew2" type="password" autocomplete="new-password" minlength="8" placeholder="한 번 더 입력" /></label>
+        <label>새 비밀번호<input id="changeNew" type="password" autocomplete="new-password" minlength="10" placeholder="10자 이상" /></label>
+        <p class="join-referral-note"><b>다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.</b> 특수문자는 넣어도 되고 안 넣어도 돼요. 아이디·전화번호나 1234 같은 흔한 비밀번호는 쓸 수 없어요.</p>
+        <label>새 비밀번호 확인<input id="changeNew2" type="password" autocomplete="new-password" minlength="10" placeholder="한 번 더 입력" /></label>
         <button class="btn btn-primary" type="button" id="changeSend">비밀번호 바꾸기</button>
         <p class="pay-status" id="changeStatus"></p>
       </div>
@@ -796,7 +798,7 @@
           </label>
           <label>
             비밀번호
-            <input name="password" type="password" autocomplete="current-password" placeholder="가입 비밀번호 (처음이면 새로 정할 8자 이상)" />
+            <input name="password" type="password" autocomplete="current-password" placeholder="가입 비밀번호 (처음이면 새로 정할 10자 이상)" />
           </label>
           <label>
             이름
