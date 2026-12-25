@@ -1066,6 +1066,10 @@ main { flex: 1 0 auto; }
 .policy-list { margin: 6px 0 10px; padding-left: 20px; line-height: 1.7; }
 .policy-formula { display: inline-block; margin: 4px 0 8px; padding: 8px 14px; border-radius: 8px; background: rgba(47, 128, 237, 0.1); font-weight: 700; }
 
+/* install-c2: C 드라이브 설치 경고 */
+p.install-c-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #f0b429; background: #fff7e0; color: #7a2e00 !important; font-size: 14px; line-height: 1.6; }
+p.install-c-note strong { color: inherit; }
+.hero-cta + p.install-c-note { max-width: 420px; }
 /* download-box */
 .download-box { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(47, 124, 246, 0.35); background: rgba(47, 124, 246, 0.08); display: grid; gap: 10px; }
 .download-box .btn { justify-self: start; }
