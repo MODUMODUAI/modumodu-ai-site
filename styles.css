@@ -1611,3 +1611,7 @@ p.install-c-note strong { color: inherit; }
   .site-nav a { padding-left: 5px; padding-right: 5px; }
   #points-history { scroll-margin-top: 366px; }
 }
+
+/* points-example1: 충전·차감 내역 예시 (실제 거래 아님 표시) */
+.points-example { margin-top: 24px; padding: 16px; border: 2px dashed #c62828; border-radius: 12px; }
+.points-example-mark { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: #c62828; color: #fff; font-weight: 700; }
