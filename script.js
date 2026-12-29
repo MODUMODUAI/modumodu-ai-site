@@ -708,22 +708,41 @@
   const pwon = (n) => Number(n || 0).toLocaleString("ko-KR");
   const day = (text) => String(text || "").slice(0, 10).replace(/-/g, ".");
   const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-  function renderPointsHistory(data) {
-    const box = document.getElementById("pointsHistory");
+  // points-example1: 그날까지 쓰고 남은 포인트 = 지금 남은 포인트에서 그날 뒤의 충전은 빼고 차감·소멸은 되돌림
+  const pointsLeftOn = (data, date) => {
+    const after = (text) => String(text || "").slice(0, 10) > String(date || "").slice(0, 10);
+    const sum = (rows, key) => (rows || []).filter((row) => after(row[key]) && row.status !== "취소").reduce((total, row) => total + Number(row.points || 0), 0);
+    return Math.max(0, Number(data.remaining || 0) - sum(data.charges, "at") + sum(data.uses, "date") + sum(data.expired, "at"));
+  };
+  function renderPointsHistory(data, box = document.getElementById("pointsHistory")) {
     if (!box) return;
     const charges = (data.charges || []).map((row) =>
       `<tr><td>${day(row.at)}</td><td>${pwon(row.points)}P</td><td>${pwon(row.price)}원</td><td>${esc(row.method || "카드")}</td><td>${day(row.expires_at)}</td><td>${pwon(row.remaining)}P</td><td>${esc(row.status)}</td></tr>`
     ).join("") || '<tr><td colspan="7">충전 내역이 없습니다.</td></tr>';
     const uses = (data.uses || []).map((row) =>
-      `<tr><td>${day(row.date)}</td><td>-${pwon(row.points)}P</td><td>글자 AI ${pwon(row.text)}회 · 이미지 AI ${pwon(row.image)}회</td></tr>`
+      `<tr><td>${day(row.date)}</td><td>-${pwon(row.points)}P</td><td>글자 AI ${pwon(row.text)}회 · 이미지 AI ${pwon(row.image)}회</td><td>${pwon(pointsLeftOn(data, row.date))}P</td></tr>`
     ).concat((data.expired || []).map((row) =>
-      `<tr><td>${day(row.at)}</td><td>-${pwon(row.points)}P</td><td>사용기간 1년 지나 소멸 (${day(row.charged_at)} 충전분)</td></tr>`
-    )).join("") || '<tr><td colspan="3">차감 내역이 없습니다.</td></tr>';
+      `<tr><td>${day(row.at)}</td><td>-${pwon(row.points)}P</td><td>사용기간 1년 지나 소멸 (${day(row.charged_at)} 충전분)</td><td>${pwon(pointsLeftOn(data, row.at))}P</td></tr>`
+    )).join("") || '<tr><td colspan="4">차감 내역이 없습니다.</td></tr>';
     box.innerHTML =
       `<p class="points-balance">남은 포인트 <b>${pwon(data.remaining)}P</b> <span>(받은 포인트 ${pwon(data.ai_points)} · 쓴 포인트 ${pwon(data.ai_used)})</span></p>` +
       `<h3>충전 내역</h3><div class="table-wrap"><table class="points-log"><thead><tr><th>충전일</th><th>포인트</th><th>결제 금액</th><th>결제 수단</th><th>사용기한</th><th>남은 포인트</th><th>상태</th></tr></thead><tbody>${charges}</tbody></table></div>` +
-      `<h3>차감 내역</h3><div class="table-wrap"><table class="points-log"><thead><tr><th>날짜</th><th>차감</th><th>내용</th></tr></thead><tbody>${uses}</tbody></table></div>`;
+      `<h3>차감 내역</h3><div class="table-wrap"><table class="points-log"><thead><tr><th>날짜</th><th>차감</th><th>내용</th><th>차감 후 남은 포인트</th></tr></thead><tbody>${uses}</tbody></table></div>`;
     box.hidden = false;
+  }
+  // points-example1 (KG이니시스 심사 요청 2026-12-29): 내역이 어떻게 나오는지 예시. 실제 회원·거래가 아니며 서버에 저장하지 않음
+  const examplePanel = document.getElementById("pointsExample");
+  const exampleBox = document.getElementById("pointsExampleTable");
+  if (exampleBox) {
+    renderPointsHistory({
+      remaining: 945, ai_points: 1000, ai_used: 55,
+      charges: [{ at: "2026-12-21", points: 1000, price: 9900, method: "카드", expires_at: "2027-12-21", remaining: 945, status: "사용 중" }],
+      uses: [
+        { date: "2026-12-23", points: 40, text: 20, image: 2 },
+        { date: "2026-12-22", points: 5, text: 5, image: 0 },
+        { date: "2026-12-21", points: 10, text: 0, image: 1 },
+      ],
+    }, exampleBox);
   }
   historyForm?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -742,6 +761,7 @@
         if (!res.ok) throw new Error(result.detail || "내역을 불러오지 못했습니다.");
         if (status) status.textContent = "";
         renderPointsHistory(result);
+        if (examplePanel) examplePanel.hidden = Boolean((result.charges || []).length || (result.uses || []).length);
       })
       .catch((error) => {
         if (status) status.textContent = error.message;

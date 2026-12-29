@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://modumoduai.github.io/modumodu-ai-site/" />
   <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=42" />
+  <link rel="stylesheet" href="./styles.css?v=43" />
   <script>
     history.scrollRestoration = "manual";
     window.__modumoduOpenAtTop = true;
@@ -738,6 +738,15 @@
         <p class="pay-status" id="pointsHistoryStatus"></p>
       </form>
       <div class="points-history" id="pointsHistory" hidden></div>
+      <div class="points-example" id="pointsExample">
+        <p class="points-example-mark">예시 화면 · 실제 회원이나 거래가 아닙니다</p>
+        <p class="sub">1,000포인트를 충전해 AI를 쓰면 내역이 이렇게 나옵니다. 충전한 포인트는 모두모두 프로그램의 AI 기능에 씁니다.</p>
+        <ul class="sub">
+          <li><b>이미지 AI</b>: 상품 대표이미지를 AI가 새로 만들기 (1번에 10포인트부터)</li>
+          <li><b>글자 AI</b>: 상품명·태그·속성을 AI가 만들기 (1번에 1~3포인트)</li>
+        </ul>
+        <div class="points-history" id="pointsExampleTable"></div>
+      </div>
     </section>
 
     <section class="section" id="buy">
@@ -883,7 +892,7 @@
   <script src="./config.js?v=16"></script>
   <script src="./inicis-std.js?v=3"></script>
   <script src="./social-login.js?v=2"></script>
-  <script src="./script.js?v=23"></script>
+  <script src="./script.js?v=24"></script>
   <script src="./refund.js?v=1"></script>
   <script src="./chat.js?v=8"></script>
 </body>
